@@ -15,7 +15,9 @@ struct ClosedCaseTapDetector {
     // repeated means it counted only because it came soon after another tap. release: the pointer can move again.
     enum Event:Equatable{case tap(since:Double,jolt:Double,repeated:Bool),release}
     // Accelerations in g, rotation in degrees per second, times in seconds, so any sample rate works.
-    static let jolt=0.2,softJolt=0.12,repeatJolt=0.22,stillAcceleration=0.08,minimumAlignment=0.9
+    // minimumAlignment was 0.9. At 0.8 a tap a little off the learned direction still clicks; the recorded handling and
+    // pointing (Tests/TapFixtures.csv) stay clickless down to 0.5, because stillness before a tap is what keeps them out.
+    static let jolt=0.2,softJolt=0.12,repeatJolt=0.22,stillAcceleration=0.08,minimumAlignment=0.8
     static let stillRotation=40.0,calmLead=30.0,leadRotation=60.0,calmRepeat=45.0,repeatRotation=90.0,fastRotation=35.0,runStartRotation=150.0
     static let firmJolt=0.3,firmAlignment=0.95,echoShare=0.7
     static let tapDirection:SIMD3<Double>={let v=SIMD3(-0.84,0.29,-0.46);return v/(v*v).sum().squareRoot()}()

@@ -115,7 +115,7 @@ private func hmHero(_ phase:HomeControlPhase)->(String,String) {
     switch phase {
     case .needsInputs:return ("Connect your AirPods","Hold the closed case with both AirPods inside. Connect, then open the lid.")
     case .connecting:return ("Looking for your AirPods…","Keep the lid open for a moment.")
-    case .needsAccessibility:return ("Allow control","Press Allow to open the Accessibility list, then drag AirPointer into it so it can move the pointer and click.")
+    case .needsAccessibility:return ("Allow control","Press Allow to open the \(AccessibilityGuide.listName) list, then drag AirPointer into it so it can move the pointer and click.")
     case .ready:return ("Ready to point","Hold the closed case upright and aim at the screen.")
     case .running:return ("Pointing","Aim with the case. Tap its front to click.")
     case .paused(let reason):return ("Paused",reason=="Paused" || reason.isEmpty ? "Resume when you’re ready.":reason)

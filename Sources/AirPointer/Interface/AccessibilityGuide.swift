@@ -6,6 +6,9 @@ import ApplicationServices
 // goes away once the permission arrives.
 final class AccessibilityGuide {
     static let shared=AccessibilityGuide()
+    // macOS 27 renamed the Accessibility list in Privacy & Security; the link and the tccutil service kept the old name.
+    static let listName=ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion:27,minorVersion:0,patchVersion:0)) ? "Device Control and Data Access":"Accessibility"
+    static let shortName=listName=="Accessibility" ? listName:"Device Control"
     private static let settingsApp="com.apple.systempreferences",giveUpAfter=10.0
     private static let size=NSSize(width:460,height:132),inset:CGFloat=16,aboveButtons:CGFloat=40,sidebar:CGFloat=260,narrowest:CGFloat=300
     private let panel=AccessibilityGuidePanel(contentRect:NSRect(origin:.zero,size:size),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:true)
@@ -107,7 +110,7 @@ private final class AccessibilityGuideCard:NSView,NSDraggingSource {
         rkPin(row,in:self,insets:NSEdgeInsets(top:12,left:12,bottom:12,right:16))
         NSLayoutConstraint.activate([icon.widthAnchor.constraint(equalToConstant:32),icon.heightAnchor.constraint(equalToConstant:32)])
         setAccessibilityElement(true);setAccessibilityRole(.image)
-        setAccessibilityLabel("AirPointer. Drag this into the Accessibility list above.")
+        setAccessibilityLabel("AirPointer. Drag this into the \(AccessibilityGuide.listName) list above.")
     }
     required init?(coder:NSCoder){fatalError("init(coder:) is not used")}
     override var mouseDownCanMoveWindow:Bool{false}

@@ -297,7 +297,7 @@ extension App {
         switch homePhase {
         case .needsInputs:status = .notConnected;detail="Connect, then open the lid."
         case .connecting:status = .connecting;detail="Keep the lid open for a moment."
-        case .needsAccessibility:status = .needsAccess;detail="Allow AirPointer in Accessibility to move the pointer."
+        case .needsAccessibility:status = .needsAccess;detail="Allow AirPointer in \(AccessibilityGuide.listName) to move the pointer."
         case .closedCase(.openLid):status = .connecting;detail="Open the lid to connect."
         case .closedCase(.closeLid):status = .connecting;detail="Close the lid."
         case .closedCase(.turnUpright):status = .connecting;detail="Turn the closed case upright."
@@ -318,7 +318,7 @@ extension App {
         // The notch has no step for this, so the HUD says it for every session.
         switch (previous,homePhase) {
         case (.running,.needsAccessibility),(.paused,.needsAccessibility):
-            hud.show("Pointer stopped — allow AirPointer in Accessibility",symbol:"hand.raised",on:controlledScreen);return
+            hud.show("Pointer stopped — allow AirPointer in \(AccessibilityGuide.shortName)",symbol:"hand.raised",on:controlledScreen);return
         default:break
         }
         // A session from the notch says it there; the HUD stays for a pointer on another screen.

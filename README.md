@@ -175,7 +175,7 @@ confirmed it yet.
 | The pointer lags or motion stops | Make sure no other app, such as OBS or a browser call, uses the AirPods as a microphone. |
 | The pointer stutters just after you connect | This is normal for about 20 seconds. |
 | "Set it down" takes a long time | Use a firm, flat surface and do not touch the case. |
-| Taps do not click | Go to Settings > Teach Tap. Do this again if you change how you hold the case. |
+| Taps do not click | Go to Settings > Teach Tap, holding the case the way you point with it. Do this again if you change how you hold it. When you tap, stop moving for a split second first, then tap the flat front straight in with one fingertip, always in the same spot. |
 
 ## How it works
 

@@ -40,7 +40,7 @@ private extension MenuBarState.Status {
         switch self {
         case .notConnected:return "AirPods not connected"
         case .connecting:return "Waiting for AirPods motion…"
-        case .needsAccess:return "Allow Accessibility to move the pointer"
+        case .needsAccess:return "Allow \(AccessibilityGuide.shortName) to move the pointer"
         case .ready:return "Ready — switch on to start"
         case .live:return ""
         case .paused(let why):

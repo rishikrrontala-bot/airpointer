@@ -30,7 +30,7 @@ final class SetupAssistant:NSObject,NSWindowDelegate {
 
     private enum Action{case none,connect,chooseAirPods,lidClosed,openAccessibility,calibrate,learnTap,reconnect,next,finish}
     private static let copy=[
-        ("Let AirPointer move the pointer","Press Allow to open the Accessibility list, then drag AirPointer into it so it can move the pointer and click."),
+        ("Let AirPointer move the pointer","Press Allow to open the \(AccessibilityGuide.listName) list, then drag AirPointer into it so it can move the pointer and click."),
         ("Connect your AirPods","Hold the closed case with both AirPods inside. Connect, then open the lid."),
         ("Show it where your screen is","Point at three dots — center, right edge, top edge. Hold still on each and it captures automatically. Keep the grip you’ll use."),
         ("Teach it your tap","Tap the front of the case three times, with a short pause between taps. Hold it the way you’ll point with it."),
