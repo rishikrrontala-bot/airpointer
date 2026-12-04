@@ -13,6 +13,39 @@
   <img src="Assets/Readme/connect.gif" width="100%" alt="The connect steps: open the lid, close the lid, turn the case upright, and point">
 </p>
 
+> AirPointer was made by **Andy Gao** ([musubipapi/airpointer](https://github.com/musubipapi/airpointer)),
+> MIT License. This copy has a ready-built app, so you can install it without Xcode.
+
+## Download
+
+You need a Mac with Apple silicon (M1 or later), AirPods Pro paired with it, and
+macOS 26 or later.
+
+### Easiest: one command
+
+Open **Terminal** (press ⌘ Space and type `Terminal`), paste this line and press Return:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rishikrrontala-bot/airpointer/main/install.sh | zsh
+```
+
+It downloads the latest release into your Applications folder and opens it.
+
+### Or download the zip
+
+1. Download **AirPointer.zip** from the [latest release](https://github.com/rishikrrontala-bot/airpointer/releases/latest).
+2. Double-click it, then drag **AirPointer** into **Applications**.
+3. Open it. macOS will say Apple could not verify it, because the app is not
+   signed with a paid Apple developer account. Click **Done**.
+4. Go to **System Settings > Privacy & Security**, scroll down and click
+   **Open Anyway** next to AirPointer, then confirm.
+
+Then follow [Set it up](#set-it-up) below. **Read [Before you use it](#before-you-use-it) first.**
+
+**Updating:** quit AirPointer and run the same command again. After an update, macOS
+may stop trusting the old Accessibility permission. If the pointer does not move,
+run `tccutil reset Accessibility local.airpointer` and allow AirPointer again.
+
 ## Before you use it
 
 | Effect | What happens |
