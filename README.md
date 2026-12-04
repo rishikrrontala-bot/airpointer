@@ -42,8 +42,13 @@ It downloads the latest release into your Applications folder and opens it.
 
 Then follow [Set it up](#set-it-up) below. **Read [Before you use it](#before-you-use-it) first.**
 
+**Can't find "Accessibility"?** On macOS 27, Apple renamed it. Go to
+**System Settings > Privacy & Security > Device Control and Data Access**. Don't use
+the **Accessibility** item at the top of the sidebar; that page is for vision and
+hearing settings.
+
 **Updating:** quit AirPointer and run the same command again. After an update, macOS
-may stop trusting the old Accessibility permission. If the pointer does not move,
+may stop trusting the old Accessibility (Device Control) permission. If the pointer does not move,
 run `tccutil reset Accessibility local.airpointer` and allow AirPointer again.
 
 ## Before you use it
@@ -84,7 +89,8 @@ open AirPointer.app
 The build also runs `--self-test` and the tap check. The other offline checks are
 under [For developers](#for-developers). Do not build during a pointer session.
 
-If AirPointer does not appear in the Accessibility list after a rebuild, run:
+If AirPointer does not appear in the Accessibility list (called Device Control and
+Data Access on macOS 27) after a rebuild, run:
 
 ```sh
 tccutil reset Accessibility local.airpointer
@@ -99,7 +105,8 @@ The first time you open the app, setup has four steps.
 </p>
 
 1. **Allow:** Drag AirPointer into the Accessibility list. This lets it move the
-   cursor and click.
+   cursor and click. On macOS 27 the list is at **System Settings > Privacy &
+   Security > Device Control and Data Access**.
 2. **Connect:** Open the lid, close the lid, set the case down for a moment, and
    turn it upright.
 3. **Calibrate:** Point at three dots to show the app where your screen is.
